@@ -120,7 +120,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_NILrrWewiVr_hsABPpiAKg_oHsbg-Yh";
 const MAX = 50 * 1024 * 1024;
 const $ = s => document.querySelector(s);
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-let user = localStorage.getItem("maria_name") || "";
+let user = localStorage.getItem("NAMA_name") || "";
 let photos = [], wishes = [];
 
 /* toast */
@@ -156,7 +156,7 @@ function go(id,instant){
     history.replaceState(null,"","#"+id);scrollTo(0,0);
   };
   if(instant)return swap();
-  busy=true;const w=$("#wipe");w.textContent="Maria 🎂";w.className="in";
+  busy=true;const w=$("#wipe");w.textContent="NAMA KAMU 🎂";w.className="in";
   setTimeout(()=>{swap();w.className="out";setTimeout(()=>{w.className="";busy=false},470)},480);
 }
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.go));
@@ -170,11 +170,11 @@ function applyUser(){
 function login(){
   const n=$("#nameIn").value.trim();
   if(!n){toast("Please enter your name");return}
-  user=n;localStorage.setItem("maria_name",n);applyUser();toast("Welcome, "+n+"!");
+  user=n;localStorage.setItem("NAMA_name",n);applyUser();toast("Welcome, "+n+"!");
 }
 $("#enter").onclick=login;
 $("#nameIn").onkeydown=e=>{if(e.key==="Enter")login()};
-$("#logout").onclick=()=>{localStorage.removeItem("maria_name");user="";$("#nameIn").value="";applyUser()};
+$("#logout").onclick=()=>{localStorage.removeItem("NAMA_name");user="";$("#nameIn").value="";applyUser()};
 
 /* floating background */
 function renderBg(){
@@ -194,7 +194,7 @@ function renderGrid(){
   if(!photos.length){g.innerHTML='<div class="empty" style="column-span:all">No photos yet. Be the first to upload one! 📸</div>';return}
   photos.forEach(p=>{
     const f=document.createElement("figure"),i=document.createElement("img"),c=document.createElement("figcaption");
-    i.src=p.url;i.alt="Photo of Maria";i.loading="lazy";c.textContent="by "+p.uploader;
+    i.src=p.url;i.alt="Photo of KAMU";i.loading="lazy";c.textContent="by "+p.uploader;
     f.append(i,c);f.onclick=()=>{$("#lb img").src=p.url;$("#lb").classList.add("show")};g.appendChild(f);
   });
 }
